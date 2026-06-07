@@ -30,7 +30,10 @@ cp .env.example .env
 # Edit .env with your API keys
 
 # Download from Telegram
-uv run python main.py download telegram --channel @channel_name --type video
+uv run python main.py download telegram --channel @channel_name
+
+# Download a specific message via direct link
+uv run python main.py download telegram --channel https://t.me/c/1647346472/2131
 
 # Check status
 uv run python main.py status

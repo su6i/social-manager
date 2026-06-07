@@ -49,6 +49,8 @@ def _setup_logging() -> None:
     # Suppress noisy libraries
     logging.getLogger("telethon").setLevel(logging.WARNING)
     logging.getLogger("balethon").setLevel(logging.WARNING)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 
 # ─── App ──────────────────────────────────────────────
@@ -61,9 +63,11 @@ app = typer.Typer(
 
 # Register sub-apps
 from src.cli.download import download_app  # noqa: E402
+from src.cli.listen import listen_app  # noqa: E402
 from src.cli.status import status_app  # noqa: E402
 
 app.add_typer(download_app, name="download")
+app.add_typer(listen_app, name="listen")
 app.add_typer(status_app, name="status")
 
 
@@ -108,4 +112,33 @@ def main_callback() -> None:
 
 
 if __name__ == "__main__":
+    import sys
+
+    if "--dev" in sys.argv:
+        import os
+
+        print("👀 Starting Dev Watchdog (Bale Listener)...")
+        os.execvp(
+            "uv",
+            [
+                "uv",
+                "run",
+                "watchmedo",
+                "auto-restart",
+                "--directory=./src",
+                "--pattern=*.py",
+                "--recursive",
+                "--",
+                "uv",
+                "run",
+                "python",
+                "main.py",
+                "listen",
+                "bale",
+                "--channel",
+                "-1004917078823",
+                "--type",
+                "all",
+            ],
+        )
     app()

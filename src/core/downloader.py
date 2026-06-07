@@ -18,7 +18,7 @@ from rich.progress import (
 )
 
 from src.core.catalog import ContentCatalog, compute_file_hash
-from src.schemas.content import CatalogEntry, DownloadResult, DownloadTask, MediaType
+from src.schemas.content import CatalogEntry, DownloadResult, DownloadTask, MediaItem, MediaType
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -98,6 +98,7 @@ class DownloadOrchestrator:
                 limit=task.limit,
                 offset_id=task.offset_id,
                 media_types=type_filter,
+                message_ids=task.message_ids,
             ):
                 # Check date filters
                 if task.since and item.date and item.date < task.since:
@@ -107,13 +108,25 @@ class DownloadOrchestrator:
 
                 # Skip existing
                 if self._skip_existing:
-                    exists = await self._catalog.exists(
+                    entry = await self._catalog.get_entry(
                         item.platform, item.channel_id, item.message_id
                     )
-                    if exists:
-                        skipped += 1
-                        progress.advance(dl_task)
-                        continue
+
+                    if entry and entry.file_path:
+                        from pathlib import Path
+
+                        cached_path = Path(entry.file_path)
+                        # Ensure it exists and size matches before skipping!
+                        if cached_path.exists() and entry.file_size:
+                            if cached_path.stat().st_size == entry.file_size:
+                                skipped += 1
+                                progress.advance(dl_task)
+                                continue
+                        elif entry.media_type == MediaType.TEXT:
+                            # Text messages are appended, so we skip if they are in DB
+                            skipped += 1
+                            progress.advance(dl_task)
+                            continue
 
                 # Download with concurrency control
                 result = await self._download_item(item, dest_dir)
@@ -155,7 +168,60 @@ class DownloadOrchestrator:
 
         return self._results
 
-    async def _download_item(self, item: MediaType, dest_dir: Path) -> DownloadResult:
+    async def listen(self, task: DownloadTask) -> None:
+        """Listen for new media items and download them as they arrive."""
+        dest_dir = self._media_base / task.platform.value / task.channel_id
+        dest_dir.mkdir(parents=True, exist_ok=True)
+
+        # Determine media type filter
+        type_filter: list[str] | None = None
+        if task.media_types and set(task.media_types) != set(MediaType):
+            type_filter = [mt.value for mt in task.media_types]
+
+        console.print(
+            f"[bold green]🎧 Listening for new media in {task.channel_id}... "
+            "(Press Ctrl+C to stop)[/]"
+        )
+
+        async def _callback(item: MediaItem) -> None:
+            if type_filter and item.media_type.value not in type_filter:
+                return
+
+            # Skip existing
+            if self._skip_existing:
+                exists = await self._catalog.exists(item.platform, item.channel_id, item.message_id)
+                if exists:
+                    return
+
+            console.print(
+                f"[yellow]⏳ New item detected:[/] {item.media_type.value} "
+                f"(msg_id: {item.message_id})"
+            )
+            result = await self._download_item(item, dest_dir)
+
+            if result.success:
+                entry = CatalogEntry(
+                    platform=item.platform,
+                    channel_id=item.channel_id,
+                    message_id=item.message_id,
+                    media_type=item.media_type,
+                    file_name=item.safe_filename,
+                    file_path=str(result.local_path) if result.local_path else "",
+                    file_size=item.file_size,
+                    file_hash=result.file_hash,
+                    caption=item.caption,
+                    date=item.date,
+                )
+                await self._catalog.add(entry)
+                console.print(f"[bold green]✅ Downloaded:[/] {item.safe_filename}")
+            else:
+                logger.error("Failed to download listener item: %s", result.error)
+                console.print(f"[bold red]❌ Download failed:[/] {result.error}")
+
+        # The listener will block the execution loop
+        await self._connector.listen(task.channel_id, _callback)
+
+    async def _download_item(self, item: MediaItem, dest_dir: Path) -> DownloadResult:
         """Download a single item with semaphore-controlled concurrency."""
         async with self._semaphore:
             try:

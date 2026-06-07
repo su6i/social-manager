@@ -8,7 +8,7 @@ from abc import abstractmethod
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncIterator
+    from collections.abc import AsyncIterator, Awaitable, Callable
     from pathlib import Path
 
     from src.schemas.content import ChannelInfo, Content, MediaItem
@@ -58,6 +58,19 @@ class PlatformConnector(Protocol):
 
         Yields:
             MediaItem instances.
+        """
+        ...
+
+    async def listen(
+        self,
+        channel_id: str,
+        callback: Callable[[MediaItem], Awaitable[None]],
+    ) -> None:
+        """Listen for new media items in a channel and trigger callback.
+
+        Args:
+            channel_id: Channel username or ID.
+            callback: Async function to call with each new MediaItem.
         """
         ...
 

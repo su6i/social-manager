@@ -21,7 +21,7 @@ from src.schemas.content import ChannelInfo, Content, MediaItem, MediaType, Plat
 from src.services.base import BasePlatformService
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncIterator
+    from collections.abc import AsyncIterator, Awaitable, Callable
     from pathlib import Path
 
     from src.schemas.config import StorageConfig, TelegramConfig
@@ -82,7 +82,8 @@ class TelegramConnector(BasePlatformService):
     async def get_channel_info(self, channel_id: str) -> ChannelInfo:
         """Fetch channel metadata."""
         assert self._client is not None
-        entity = await self._client.get_entity(channel_id)
+        peer = int(channel_id) if channel_id.lstrip("-").isdigit() else channel_id
+        entity = await self._client.get_entity(peer)
 
         return ChannelInfo(
             platform=Platform.TELEGRAM,
@@ -101,6 +102,7 @@ class TelegramConnector(BasePlatformService):
         limit: int = 0,
         offset_id: int = 0,
         media_types: list[str] | None = None,
+        message_ids: list[int] | None = None,
     ) -> AsyncIterator[MediaItem]:
         """Iterate over media items in a Telegram channel."""
         assert self._client is not None
@@ -108,14 +110,30 @@ class TelegramConnector(BasePlatformService):
         effective_limit = limit if limit > 0 else None
         count = 0
 
+        # Handle private channel numeric IDs
+        peer = int(channel_id) if channel_id.lstrip("-").isdigit() else channel_id
+
+        if message_ids:
+            messages = await self._client.get_messages(peer, ids=message_ids)
+            # get_messages can return a single Message or a list depending on input
+            if not isinstance(messages, list):
+                messages = [messages]
+
+            for message in messages:
+                if message is None:
+                    continue
+                item = self._parse_media(message, channel_id)
+                if item is None or (media_types and item.media_type.value not in media_types):
+                    continue
+                yield item
+
+            return
+
         async for message in self._client.iter_messages(
-            channel_id,
+            peer,
             limit=effective_limit,
             offset_id=offset_id,
         ):
-            if not message.media:
-                continue
-
             item = self._parse_media(message, channel_id)
             if item is None:
                 continue
@@ -131,6 +149,32 @@ class TelegramConnector(BasePlatformService):
             if count % 10 == 0:
                 await self._rate_limited()
 
+    async def listen(
+        self,
+        channel_id: str,
+        callback: Callable[[MediaItem], Awaitable[None]],
+    ) -> None:
+        """Listen for new media items in a Telegram channel."""
+        from telethon import events
+
+        assert self._client is not None
+        self._logger.info("Starting Telegram listener for channel %s", channel_id)
+
+        peer = int(channel_id) if channel_id.lstrip("-").isdigit() else channel_id
+
+        @self._client.on(events.NewMessage(chats=peer))
+        async def message_handler(event: events.NewMessage.Event) -> None:
+            if not event.message or not event.message.media:
+                return
+
+            item = self._parse_media(event.message, channel_id)
+            if item:
+                await callback(item)
+
+        # Start polling
+        self._logger.info("Telegram listener is polling for new messages...")
+        await self._client.run_until_disconnected()
+
     async def download_media(self, item: MediaItem, dest: Path) -> Path:
         """Download a Telegram media item."""
         assert self._client is not None
@@ -144,17 +188,44 @@ class TelegramConnector(BasePlatformService):
             return file_path
 
         try:
-            # Get the message to download from
-            message = await self._client.get_messages(item.channel_id, ids=item.message_id)
-            if message and message.media:
-                await self._client.download_media(
-                    message,
-                    file=str(file_path),
+            if item.media_type == MediaType.TEXT and item.caption:
+                from datetime import datetime
+
+                date_str = (item.date or datetime.now()).strftime("%Y-%m-%d")
+                time_str = (item.date or datetime.now()).strftime("%H:%M:%S")
+                file_path = dest / f"chats_{date_str}.txt"
+
+                content = (
+                    f"\n[{time_str}] Message ID: {item.message_id}\n{item.caption}\n{'-' * 40}\n"
                 )
-                self._logger.info("Downloaded: %s (%s)", file_path.name, item.media_type.value)
+                with open(file_path, "a", encoding="utf-8") as f:
+                    f.write(content)
+
+                self._logger.info("Appended text to: %s", file_path.name)
+                return file_path
             else:
-                msg = f"Message {item.message_id} has no media"
-                raise FileNotFoundError(msg)
+                # Get the message to download from
+                peer = (
+                    int(item.channel_id)
+                    if item.channel_id.lstrip("-").isdigit()
+                    else item.channel_id
+                )
+                message = await self._client.get_messages(peer, ids=item.message_id)
+                if message and message.media:
+                    await self._client.download_media(
+                        message,
+                        file=str(file_path),
+                    )
+                    self._logger.info("Downloaded: %s (%s)", file_path.name, item.media_type.value)
+
+                    # Save caption as sidecar text file
+                    if item.caption:
+                        caption_path = file_path.with_suffix(".txt")
+                        caption_path.write_text(item.caption, encoding="utf-8")
+                        self._logger.info("Saved caption to: %s", caption_path.name)
+                else:
+                    msg = f"Message {item.message_id} has no media"
+                    raise FileNotFoundError(msg)
         except FloodWaitError as e:
             self._logger.warning("FloodWait: sleeping %d seconds", e.seconds)
             await asyncio.sleep(e.seconds)
@@ -175,6 +246,20 @@ class TelegramConnector(BasePlatformService):
         msg_id = getattr(message, "id", 0)
         date = getattr(message, "date", None)
         caption = getattr(message, "text", None) or getattr(message, "message", None)
+
+        if not media and caption:
+            # Text message
+            return MediaItem(
+                platform=Platform.TELEGRAM,
+                channel_id=channel_id,
+                message_id=msg_id,
+                media_type=MediaType.TEXT,
+                file_id=str(msg_id),
+                file_size=len(caption),
+                mime_type="text/plain",
+                caption=caption,
+                date=date,
+            )
 
         if isinstance(media, MessageMediaPhoto):
             photo = getattr(media, "photo", None)
@@ -228,5 +313,8 @@ class TelegramConnector(BasePlatformService):
                 width=width,
                 height=height,
             )
-
+        if media is not None:
+            self._logger.warning(
+                "Unrecognized media type in message %d: %s", msg_id, type(media).__name__
+            )
         return None

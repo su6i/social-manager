@@ -76,6 +76,34 @@ class ContentCatalog:
         row = await cursor.fetchone()
         return row is not None
 
+    async def get_entry(
+        self, platform: Platform, channel_id: str, message_id: int
+    ) -> CatalogEntry | None:
+        """Get a specific catalog entry if it exists."""
+        assert self._db is not None
+        cursor = await self._db.execute(
+            "SELECT * FROM catalog WHERE platform=? AND channel_id=? AND message_id=?",
+            (platform.value, channel_id, message_id),
+        )
+        row = await cursor.fetchone()
+        if not row:
+            return None
+
+        return CatalogEntry(
+            id=row["id"],
+            platform=Platform(row["platform"]),
+            channel_id=row["channel_id"],
+            message_id=row["message_id"],
+            media_type=MediaType(row["media_type"]),
+            file_name=row["file_name"],
+            file_path=row["file_path"],
+            file_size=row["file_size"],
+            file_hash=row["file_hash"],
+            caption=row["caption"],
+            date=datetime.fromisoformat(row["date"]) if row["date"] else None,
+            downloaded_at=datetime.fromisoformat(row["downloaded_at"]),
+        )
+
     async def add(self, entry: CatalogEntry) -> int:
         """Add a catalog entry. Returns the row ID."""
         assert self._db is not None

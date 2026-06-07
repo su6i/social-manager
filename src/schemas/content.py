@@ -61,7 +61,7 @@ class MediaItem(BaseModel):
     date: datetime | None = None
     url: str | None = None
     thumbnail_url: str | None = None
-    duration: int | None = None  # seconds, for video/audio
+    duration: float | None = None  # seconds, for video/audio
     width: int | None = None
     height: int | None = None
 
@@ -84,6 +84,7 @@ class DownloadTask(BaseModel):
     offset_id: int = 0  # Resume from this message ID
     since: datetime | None = None
     until: datetime | None = None
+    message_ids: list[int] | None = None
 
 
 class DownloadResult(BaseModel):
@@ -137,6 +138,7 @@ def _mime_to_ext(mime_type: str | None, media_type: MediaType) -> str:
             "audio/ogg": ".ogg",
             "application/pdf": ".pdf",
             "application/zip": ".zip",
+            "text/plain": ".txt",
         }
         if mime_type in mapping:
             return mapping[mime_type]
@@ -149,5 +151,6 @@ def _mime_to_ext(mime_type: str | None, media_type: MediaType) -> str:
         MediaType.VOICE: ".ogg",
         MediaType.ANIMATION: ".gif",
         MediaType.DOCUMENT: ".bin",
+        MediaType.TEXT: ".txt",
     }
     return fallback.get(media_type, ".bin")

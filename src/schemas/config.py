@@ -96,6 +96,10 @@ class AppConfig(BaseSettings):
 def load_config(config_path: Path | None = None) -> AppConfig:
     """Load configuration from config.yaml + .env overlay."""
     import yaml
+    from dotenv import load_dotenv
+
+    # Load .env variables into os.environ so BaseSettings can pick them up
+    load_dotenv()
 
     yaml_data: dict = {}  # type: ignore[type-arg]
     if config_path is None:

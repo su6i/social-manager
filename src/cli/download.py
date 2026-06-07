@@ -25,13 +25,28 @@ def download_telegram(
     channel: str = typer.Option(
         ..., "--channel", "-c", help="Channel username (e.g. @channel_name)"
     ),
-    media_type: str = typer.Option("video", "--type", "-t", help=_MEDIA_HELP),
+    media_type: str = typer.Option("all", "--type", "-t", help=_MEDIA_HELP),
     limit: int = typer.Option(0, "--limit", "-l", help="Max items (0 = unlimited)"),
     offset: int = typer.Option(0, "--offset", help="Resume from message ID"),
     since: str = typer.Option(None, "--since", help="Since date (YYYY-MM-DD)"),
     config_path: str = typer.Option("config.yaml", "--config", help="Config path"),
 ) -> None:
     """Download media from a Telegram channel."""
+    message_ids = None
+
+    # Check if channel is a URL
+    if channel.startswith("http://") or channel.startswith("https://"):
+        import re
+
+        # Match t.me/c/123/456 or t.me/username/456
+        match = re.search(r"t\.me/(?:c/)?([^/]+)/(\d+)", channel)
+        if match:
+            channel = match.group(1)
+            # If it was a /c/ private link, the channel ID needs -100 prefix
+            if "t.me/c/" in channel or channel.isdigit():
+                channel = f"-100{channel}"
+            message_ids = [int(match.group(2))]
+
     asyncio.run(
         _run_download(
             platform=Platform.TELEGRAM,
@@ -41,6 +56,7 @@ def download_telegram(
             offset_id=offset,
             since_str=since,
             config_path=Path(config_path),
+            message_ids=message_ids,
         )
     )
 
@@ -72,10 +88,11 @@ async def _run_download(
     platform: Platform,
     channel_id: str,
     media_type_str: str,
-    limit: int,
-    offset_id: int,
-    since_str: str | None,
-    config_path: Path,
+    limit: int = 0,
+    offset_id: int = 0,
+    since_str: str | None = None,
+    config_path: Path = Path("config.yaml"),
+    message_ids: list[int] | None = None,
 ) -> None:
     """Execute the download pipeline."""
     from src.core.catalog import ContentCatalog
@@ -116,6 +133,7 @@ async def _run_download(
         limit=limit,
         offset_id=offset_id,
         since=since,
+        message_ids=message_ids,
     )
 
     # Initialize
