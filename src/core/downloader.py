@@ -119,6 +119,16 @@ class DownloadOrchestrator:
                         # Ensure it exists and size matches before skipping!
                         if cached_path.exists() and entry.file_size:
                             if cached_path.stat().st_size == entry.file_size:
+                                # Upgrade existing OGG to MP3
+                                if str(cached_path).lower().endswith(".ogg"):
+                                    logger.info("Upgrading existing OGG to MP3: %s", cached_path.name)
+                                    mp3_path, new_size = await self._convert_ogg_to_mp3(cached_path)
+                                    if mp3_path:
+                                        entry.file_path = str(mp3_path)
+                                        entry.file_name = mp3_path.name
+                                        entry.file_size = new_size
+                                        await self._catalog.add(entry)  # Upsert
+                                
                                 skipped += 1
                                 progress.advance(dl_task)
                                 continue
@@ -134,13 +144,25 @@ class DownloadOrchestrator:
 
                 if result.success:
                     count += 1
+                    
+                    # Convert OGG to MP3
+                    if result.local_path and str(result.local_path).lower().endswith(".ogg"):
+                        mp3_path, new_size = await self._convert_ogg_to_mp3(result.local_path)
+                        if mp3_path:
+                            logger.info("Converted downloaded OGG to MP3: %s", mp3_path.name)
+                            result.local_path = mp3_path
+                            item.file_size = new_size
+                            item.file_name = mp3_path.name
+                        else:
+                            logger.error("Failed to convert %s to MP3", result.local_path.name)
+
                     # Record in catalog
                     entry = CatalogEntry(
                         platform=item.platform,
                         channel_id=item.channel_id,
                         message_id=item.message_id,
                         media_type=item.media_type,
-                        file_name=item.safe_filename,
+                        file_name=item.file_name or item.safe_filename,
                         file_path=str(result.local_path) if result.local_path else "",
                         file_size=item.file_size,
                         file_hash=result.file_hash,
@@ -244,3 +266,18 @@ class DownloadOrchestrator:
                     success=False,
                     error=str(e),
                 )
+
+    async def _convert_ogg_to_mp3(self, ogg_path: Path) -> tuple[Path | None, int]:
+        """Convert an OGG file to MP3 using ffmpeg, delete the original, and return the new path and size."""
+        mp3_path = ogg_path.with_suffix(".mp3")
+        import asyncio
+        process = await asyncio.create_subprocess_exec(
+            "ffmpeg", "-y", "-i", str(ogg_path), "-acodec", "libmp3lame", "-q:a", "2", str(mp3_path),
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL
+        )
+        await process.wait()
+        if process.returncode == 0 and mp3_path.exists():
+            ogg_path.unlink(missing_ok=True)
+            return mp3_path, mp3_path.stat().st_size
+        return None, 0
