@@ -433,3 +433,6 @@ logs/
 # uv
 uv.lock
 hello.py
+
+# Post sources (Markdown) are tracked — they are the verified source of truth
+# (rendered with build_pdfs.py / build_carousel.py — see posts/*/BUILD.md)

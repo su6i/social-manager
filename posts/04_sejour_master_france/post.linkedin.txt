@@ -1,0 +1,61 @@
+==================================================
+POST LINKEDIN — CORPS DU POST (à copier tel quel)
+Accroche trilingue en tête, puis corps en français.
+NE PAS mettre de lien ici → tout va dans le 1er commentaire.
+==================================================
+
+🇫🇷 Diplômé·e étranger·ère ou RH en France ? Une seule erreur de calendrier peut tout faire dérailler. Guide détaillé en commentaire.
+🇬🇧 Foreign graduate or HR/recruiter in France? Detailed guide in English (link in comments).
+🇮🇷 فارغ‌التحصیلِ خارجی یا کارشناسِ منابع انسانی در فرانسه؟ نسخهٔ تفصیلیِ فارسی در کامنت.
+
+—
+
+Le passage du titre « étudiant » au titre « salarié » ou « Talent » est un parcours semé de pièges. Alors j'ai compilé le guide que j'aurais aimé avoir : clair, sourcé article par article (CESEDA, Légifrance, service-public.fr) et à jour 2026.
+
+Ce qu'il couvre :
+• La carte RECE et le délai à ne jamais rater (2 mois avant l'expiration)
+• Les 3 façons de lever « l'opposabilité de la situation de l'emploi »
+• Les métiers en tension en informatique, région par région
+• Les seuils de salaire exacts (1,5× SMIC = 2800,53 € ; Talent = 39582 €/an ; carte bleue européenne = 59373 €/an)
+• Alternance, création d'entreprise, refus & OQTF, naturalisation
+
+Pensé pour les deux côtés du recrutement : les diplômé·es qui doivent sécuriser leur statut, et les RH / recruteurs qui veulent embaucher des talents internationaux sans se tromper.
+
+Chaque règle est rattachée à son article de loi — vérifiable, pas approximatif.
+
+Si ça peut éviter une mauvaise surprise à un·e diplômé·e de votre réseau : enregistrez 🔖 et partagez 🔁.
+
+Versions FR / EN / فارسی + sources officielles en 1er commentaire 👇
+
+#Immigration #DroitDesÉtrangers #JeunesDiplômés #EmploiFrance #RH #Tech #France
+
+
+==================================================
+1ER COMMENTAIRE — TOUS LES LIENS (à poster juste après)
+Remplacez les [...] par vos liens GitHub / PDF.
+==================================================
+
+📂 Toutes les versions, gratuit & open source :
+
+⭐ Dépôt GitHub (tout au même endroit) :
+https://github.com/su6i/social-manager/tree/main/posts/04_sejour_master_france
+
+🇫🇷 Guide détaillé (FR) :
+https://github.com/su6i/social-manager/blob/main/posts/04_sejour_master_france/guide.fr.pdf
+🇬🇧 Detailed guide (EN) :
+https://github.com/su6i/social-manager/blob/main/posts/04_sejour_master_france/guide.en.pdf
+🇮🇷 راهنمای تفصیلی (FA) :
+https://github.com/su6i/social-manager/blob/main/posts/04_sejour_master_france/guide.fa.pdf
+📘 Édition trilingue (PDF) :
+https://github.com/su6i/social-manager/blob/main/posts/04_sejour_master_france/claude-verified/guide.trilingue.pdf
+
+Document informatif — ne remplace pas un conseil juridique individualisé. Vérifiez toujours la date de validité des sources.
+
+
+==================================================
+NOTES D'UTILISATION
+==================================================
+- Le document natif à téléverser dans le post = carrousel.linkedin.pdf (13 slides, FR/EN).
+- Les 3 premières lignes (FR/EN/FA) sont visibles AVANT le « …voir plus » : c'est ce qui permet à un lecteur non francophone de comprendre le sujet et d'aller chercher sa version.
+- Postez le 1er commentaire immédiatement après la publication, puis épinglez-le.
+- Meilleurs créneaux : mardi–jeudi, 8h–10h (heure de Paris).

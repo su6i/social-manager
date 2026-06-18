@@ -23,7 +23,7 @@ _MEDIA_HELP = "Media type: video, photo, audio, document, all"
 @download_app.command("telegram")
 def download_telegram(
     channel: str = typer.Option(
-        ..., "--channel", "-c", help="Channel username (e.g. @channel_name)"
+        ..., "--channel", "-c", help="Channel username or URL (e.g. @channel_name)"
     ),
     media_type: str = typer.Option("all", "--type", "-t", help=_MEDIA_HELP),
     limit: int = typer.Option(0, "--limit", "-l", help="Max items (0 = unlimited)"),

@@ -1,0 +1,111 @@
+# Post-specific render data for amir pdf build (FR/EN/FA).
+# Generic engine: amir-cli/lib/python/render_post.py
+
+footer: "Étrangers diplômés en France · 2026"
+
+cover:                       # combined cover of guide.trilingue.pdf
+  title: "Étrangers diplômés en France"
+  subtitle: "Du titre « étudiant » au titre « salarié » ou « Talent »"
+  edition: "Édition trilingue — Français · English · فارسی"
+  date: "À jour au 19 juin 2026 · Sources : CESEDA, Légifrance, service-public.fr"
+  author: "Amir Shirali Pour"
+  author_url: "https://amirshirali.com"
+  author_handle: "Su6iant"
+
+carousel:
+  topbar: "Du titre « étudiant » au « salarié » / « Talent »"
+  foot_cover: "Amir Shirali Pour · Su6iant"
+  foot_slide: "Étrangers diplômés en France · 2026"
+  cover:
+    fr: "Diplômé·e étranger·ère en France ?"
+    en: "A foreign graduate in France?"
+    lead: "Du titre « étudiant » au titre « salarié » ou « Talent ».<br>From the « étudiant » permit to « salarié » or « Talent »."
+    tag: "Guide clair · sourcé · à jour 2026"
+    sources: "CESEDA · Légifrance · service-public.fr"
+  slides:
+    - fr: "Le point de départ"
+      en: "The starting point"
+      bullets:
+        - "Le titre « étudiant » = travail accessoire (964 h/an)"
+        - "Pour le plein temps → <b>changement de statut</b>"
+        - "Déposer <span class='num'>2 mois</span> avant l'expiration"
+      gist: "<b>EN —</b> Apply 2 months before your student permit expires; full-time work needs a status change."
+    - fr: "La carte RECE"
+      en: "The RECE card"
+      bullets:
+        - "Pour les diplômés de <b>master</b> (ou licence pro)"
+        - "Valable <span class='num'>12 mois</span>, non renouvelable"
+        - "Chercher ET travailler à plein temps"
+        - "Possible jusqu'à <span class='num'>4 ans</span> après le diplôme"
+      gist: "<b>EN —</b> A 1-year, non-renewable job-search permit for master's graduates (art. L422-10)."
+    - fr: "Lever l'opposabilité de l'emploi"
+      en: "Lifting the labour-market test"
+      bullets:
+        - "Sinon : offre publiée 3 semaines + preuve qu'aucun local n'existe"
+        - "Pour un·e diplômé·e, <b>3 voies</b> évitent cette étape →"
+      gist: "<b>EN —</b> Three independent routes let a graduate skip the labour-market test."
+    - fr: "Voie 1 — le diplôme"
+      en: "Route 1 — the diploma"
+      bullets:
+        - "Diplôme <b>≥ master</b> (ou licence pro) obtenu en France"
+        - "Emploi <b>en lien</b> avec la formation"
+        - "Salaire ≥ 1,5× SMIC = <span class='num'>2800,53 €</span>/mois (<span class='num'>33606,36 €</span>/an)"
+      gist: "<b>EN —</b> Master (or licence pro) + related job + ≥ 1.5× SMIC lifts the test (art. L421-4)."
+    - fr: "Voie 2 — les métiers en tension"
+      en: "Route 2 — shortage occupations"
+      bullets:
+        - "Liste fixée par arrêté, <b>région par région</b>"
+        - "IT : <b>M2Z90</b> en tension dans <span class='num'>6 régions</span>"
+        - "Même métier, autre région = autre réponse"
+      gist: "<b>EN —</b> If your job is on your region's shortage list, the test is lifted (art. L414-13)."
+    - fr: "Voie 3 — la carte Talent"
+      en: "Route 3 — the Talent card"
+      bullets:
+        - "Titre de <span class='num'>4 ans</span> dès le départ"
+        - "<b>Aucune autorisation de travail</b> à demander"
+        - "Salaire ≥ <span class='num'>39582 €</span>/an"
+      gist: "<b>EN —</b> « talent – salarié qualifié »: a 4-year card, no work-permit step (art. L421-9)."
+    - fr: "Les titres après le contrat"
+      en: "Permits after the contract"
+      bullets:
+        - "CDI → « salarié » · CDD → « travailleur temporaire »"
+        - "Poste qualifié → « talent – salarié qualifié »"
+        - "Haut salaire + mobilité UE → carte bleue (≥ <span class='num'>59373 €</span>/an)"
+      gist: "<b>EN —</b> Your contract type decides which permit you move to."
+    - fr: "Cas particuliers"
+      en: "Special cases"
+      bullets:
+        - "<b>Alternance</b> : autorisation de droit pour un contrat pro en CDD"
+        - "<b>Création d'entreprise</b> : « entrepreneur » ou « talent – porteur de projet » (financement <span class='num'>30000 €</span>)"
+      gist: "<b>EN —</b> Work-study and business creation are both viable paths after the RECE."
+    - fr: "Pas d'emploi après 12 mois ?"
+      en: "No job after 12 months?"
+      bullets:
+        - "La RECE <b>ne se renouvelle pas</b>"
+        - "Faire un <b>changement de statut AVANT</b> l'expiration"
+        - "Le récépissé assure la continuité du séjour"
+      gist: "<b>EN —</b> Don't let it expire — change status before the deadline; the récépissé bridges the gap."
+    - fr: "Refus & OQTF : le piège"
+      en: "Refusal & OQTF: the trap"
+      bullets:
+        - "Un recours gracieux <b>ne prolonge PAS</b> le délai OQTF"
+        - "Délais courts : <span class='num'>30 j</span> · <span class='num'>7 j</span> · <span class='num'>48 h</span>"
+        - "Saisir <b>directement</b> le tribunal administratif"
+      gist: "<b>EN —</b> For an OQTF, appeal straight to the administrative court — the deadline is short and the appeal is suspensive."
+    - fr: "La perspective long terme"
+      en: "The long-term picture"
+      bullets:
+        - "Naturalisation : 5 ans → <b>2 ans</b> (diplôme français)"
+        - "Un diplôme français vaut justificatif de <b>niveau B2</b>"
+        - "La France admet la <b>double nationalité</b>"
+      gist: "<b>EN —</b> A French master's can cut the naturalisation wait to 2 years; dual nationality is allowed."
+  cta:
+    h: "Le guide détaillé"
+    sub: ""
+    pills: ["Français", "English", "فارسی"]
+    link_label: "Toutes les versions · all versions :"
+    link: "github.com/su6i/social-manager"
+    link_sub: "→ posts/04_sejour_master_france"
+    action: "Enregistrez · Partagez · lien aussi en commentaire ↓"
+    handle: "Su6iant"
+    disclaimer: "Document informatif — pas un conseil juridique"

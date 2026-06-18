@@ -54,7 +54,7 @@ User Command
 ~/.social-manager/
 ├── media/
 │   ├── telegram/
-│   │   └── channel_name/
+│   │   └── <channel_name>/
 │   │       ├── video_123.mp4
 │   │       └── video_124.mp4
 │   └── bale/
@@ -85,3 +85,27 @@ User Command
 | `aiosqlite` | Async SQLite |
 | `rich` | Terminal UI |
 | `aiofiles` | Async file I/O |
+
+## Posts & LinkedIn content (`posts/`)
+
+Each post folder is **content only** — the rendering toolchain lives in the external
+[`amir-cli`](https://github.com/su6i/amir-cli) project, not here.
+
+A trilingual (FR/EN/FA) post folder holds:
+
+| File | Role |
+|------|------|
+| `guide.{fr,en,fa}.md` | Long-form guide sources — the **verified source of truth** (tracked) |
+| `post.yml` | Post-specific render data: trilingual cover + carousel slides + footer |
+| `post.linkedin.txt` | LinkedIn caption (+ first comment) |
+| `README.md` | Post landing page |
+| `guide.{fr,en,fa}.pdf`, `guide.trilingue.pdf`, `carrousel.linkedin.pdf` | Rendered outputs |
+
+Build them with `amir pdf linkedin-post <folder>` (WeasyPrint). Subcommands rebuild
+only what changed — `carousel`, or `guide <fr en fa tri>`. The `.md` sources are the
+source of truth and stay tracked; only the rendered PDFs are published on LinkedIn.
+
+**Persian/RTL note:** the Persian guide needs the macOS font fixes documented in the
+`weasyprint-rtl-persian-pdf` constitution skill (vendored Vazirmatn + DejaVu, restricted
+fontconfig, no `Liberation Sans` in the Persian stack). Verify a clean build with
+`pdffonts guide.fa.pdf | grep -icE "microsoft|syriac|yezidi|hiragino"` → must be `0`.

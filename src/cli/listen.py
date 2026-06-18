@@ -22,7 +22,7 @@ _MEDIA_HELP = "Media type: video, photo, audio, document, all"
 @listen_app.command("telegram")
 def listen_telegram(
     channel: str = typer.Option(
-        ..., "--channel", "-c", help="Channel username (e.g. @channel_name)"
+        ..., "--channel", "-c", help="Channel username or URL (e.g. @channel_name)"
     ),
     media_type: str = typer.Option("video", "--type", "-t", help=_MEDIA_HELP),
     config_path: str = typer.Option("config.yaml", "--config", help="Config path"),

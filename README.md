@@ -1,77 +1,108 @@
-# Social Manager
+<div align="center">
 
-**English · [Français](README.fr.md) · [فارسی](README.fa.md)**
+# 🌐 Social Manager
 
-> Unified modular platform for managing multiple social networks
+**One core, many platforms — a modular, plugin-based engine to download from and publish to multiple social networks.**
 
-## Overview
+English · [فارسی](README.fa.md)
 
-Social Manager provides a single, extensible framework for interacting with multiple social platforms — Telegram, Bale, YouTube, Instagram, LinkedIn, Rubika, and more. Each platform is a plugin implementing the `PlatformConnector` protocol, keeping the core logic platform-agnostic.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Typer](https://img.shields.io/badge/CLI-Typer-009688)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+![Ruff](https://img.shields.io/badge/lint-ruff-261230?logo=ruff&logoColor=white)
+![mypy](https://img.shields.io/badge/typed-mypy-2A6DB2)
+![uv](https://img.shields.io/badge/deps-uv-DE5FE9)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+</div>
+
+---
+
+## Why this project
+
+Most social-automation scripts are one-off and tightly coupled to a single API. **Social Manager** takes the opposite approach: a single `PlatformConnector` protocol defines the contract, and **each platform is a self-contained plugin**. The core — downloading, cataloguing, publishing — never needs to know *which* network it's talking to. Adding a new platform means implementing one protocol, not touching the core.
+
+It's built to be **read as much as run**: fully typed (`mypy`), linted (`ruff`), tested (`pytest`), with reproducible dependencies (`uv`).
+
+## What it demonstrates
+
+*A quick map for reviewers — the engineering ideas behind the code:*
+
+- **Protocol-oriented plugin architecture** — open/closed by design: extend without modifying the core.
+- **Async I/O** — Telegram (Telethon / MTProto) and Bale (Balethon).
+- **One core, three shells** — the same logic exposed via CLI (Typer), REST API (FastAPI), and a bot/webhook layer.
+- **OAuth2 + LinkedIn REST API** — programmatic publishing of PDF carousels, video, and text.
+- **Persistence** — SQLite catalog with deduplication and search.
+- **Secrets hygiene** — no credentials or personal data in version control.
+
+## Demo
+
+<!-- TODO: ajouter un GIF du CLI en action (barres de progression Rich) -->
+> _Add a short GIF/screenshot of the CLI here (download + Rich progress bar). It's the single most convincing element of a project README._
+>
+> Record with [`asciinema`](https://asciinema.org/) or [`vhs`](https://github.com/charmbracelet/vhs), export to GIF, and drop it in `assets/`.
 
 ## Features
 
-- **Modular Plugin Architecture** — Add new platforms by implementing one protocol
-- **Content Download** — Download media (video, photo, audio, documents) from channels
-- **LinkedIn Publishing** — Post PDF carousels, videos, or text to LinkedIn via REST API
-- **SQLite Catalog** — Track all downloads with deduplication and search
-- **CLI Interface** — Typer-based commands with Rich progress bars
-- **REST API** — FastAPI server for future Web UI and integrations
-- **Security First** — No credentials or personal data in version control
+- **Modular plugin architecture** — add a platform by implementing one protocol.
+- **Content download** — media (video, photo, audio, documents) from channels.
+- **LinkedIn publishing** — PDF carousels, video, or text via the REST API.
+- **SQLite catalog** — track every download with deduplication and search.
+- **CLI** — Typer commands with Rich progress bars.
+- **REST API** — FastAPI server, ready for a future Web UI and integrations.
+- **Security first** — secrets isolated in `.env`, never committed.
 
-## Quick Start
+## Quick start
 
 ```bash
-# Clone and setup
-git clone <repo-url> social-manager
+# Clone and set up
+git clone https://github.com/su6i/social-manager.git
 cd social-manager
 chmod +x install.sh && ./install.sh
 
 # Configure credentials
-cp .env.example .env
-# Edit .env with your API keys
+cp .env.example .env          # then edit .env with your API keys
 
-# Download from Telegram
+# Download from a Telegram channel
 uv run python main.py download telegram --channel @channel_name
 
 # Download a specific message via direct link
-uv run python main.py download telegram --channel https://t.me/c/1647346472/2131
+uv run python main.py download telegram --channel https://t.me/c/<chat_id>/<msg_id>
 
-# Check status
+# Status · platforms · API server
 uv run python main.py status
-
-# List platforms
 uv run python main.py platforms
-
-# Start API server
 uv run python main.py serve
 ```
 
-### LinkedIn Publishing
+### LinkedIn publishing
 
 ```bash
-# First-time OAuth setup (opens browser)
-uv run python main.py linkedin auth
-
-# Dry-run (preview without posting)
-uv run python main.py linkedin post --folder posts/01_IT_job_market --dry-run
-
-# Post a PDF carousel
-uv run python main.py linkedin post --folder posts/01_IT_job_market
-
-# Post a video
+uv run python main.py linkedin auth                                  # first-time OAuth (opens browser)
+uv run python main.py linkedin post --folder posts/01_IT_job_market --dry-run   # preview
+uv run python main.py linkedin post --folder posts/01_IT_job_market             # PDF carousel
 uv run python main.py linkedin post --folder posts/01_IT_job_market --video /path/to/video.mp4
-
-# Post text-only (no carousel.pdf needed)
-uv run python main.py linkedin post --folder posts/03_amir_apply
+uv run python main.py linkedin post --folder posts/03_amir_apply                # text-only
 ```
 
-Each post folder needs a `post.txt` (title on first line after `TITRE DU DOCUMENT : `, body after `-----`).
-Add `carousel.pdf` for document posts. OAuth token is stored at `~/.social-manager/linkedin_token.json`.
+Each post folder needs a caption file (`post.txt` / `post.linkedin.txt`) and, for a document post, a carousel PDF. The OAuth token is stored at `~/.social-manager/linkedin_token.json`.
+
+### Building post assets (carousel + trilingual guides)
+
+The PDFs are **not** generated by this repo — they are built with the external [`amir pdf`](https://github.com/su6i/amir-cli) tool from the post's Markdown sources. A trilingual post folder holds `guide.{fr,en,fa}.md` (the verified source of truth) and `post.yml` (cover + carousel data); the tool renders the guides, the merged `guide.trilingue.pdf`, and `carrousel.linkedin.pdf`:
+
+```bash
+amir pdf linkedin-post posts/04_sejour_master_france                 # everything
+amir pdf linkedin-post posts/04_sejour_master_france guide fa        # rebuild only the Persian guide
+amir pdf linkedin-post posts/04_sejour_master_france carousel        # rebuild only the carousel
+```
+
+Only the committed PDFs are published on LinkedIn; the `.md` sources stay tracked as the source of truth.
 
 ## Architecture
 
 ```
-Single Core, Multiple Shells (060-multi-interface)
+Single core, multiple shells
 
 ┌─────────────────────────────────┐
 │    Core (platform-agnostic)     │
@@ -86,38 +117,38 @@ Single Core, Multiple Shells (060-multi-interface)
 └───────┘  └───────┘  └───────┘
 ```
 
-## Supported Platforms
+Each platform lives under `src/services/<platform>/connector.py` and implements the shared `PlatformConnector` protocol from the core.
 
-| Platform | Status | Library |
-|----------|--------|---------|
-| Telegram | ✅ Active | Telethon (MTProto) |
-| Bale | ✅ Active | Balethon (Bot API) |
-| YouTube | 🔜 Planned | yt-dlp |
-| Instagram | 🔜 Planned | — |
-| LinkedIn | ✅ Active | requests (REST API v202604) |
-| Rubika | 🔜 Planned | — |
+## Platforms & roadmap
+
+| Platform  | Status      | Library                     |
+|-----------|-------------|-----------------------------|
+| Telegram  | ✅ Active   | Telethon (MTProto)          |
+| Bale      | ✅ Active   | Balethon (Bot API)          |
+| LinkedIn  | ✅ Active   | requests (REST API v202604) |
+| YouTube   | 🔜 Roadmap  | yt-dlp                      |
+| Instagram | 🔜 Roadmap  | —                           |
+| Rubika    | 🔜 Roadmap  | —                           |
 
 ## Configuration
 
-- **Non-sensitive**: `config.yaml` (storage paths, concurrency, logging)
-- **Secrets**: `.env` (API keys, tokens — never committed)
+- **Non-sensitive** — `config.yaml` (storage paths, concurrency, logging).
+- **Secrets** — `.env` (API keys, tokens — never committed).
 
 ## Development
 
 ```bash
-# Install dev dependencies
-uv sync
-
-# Lint
-uv run ruff check --fix .
-
-# Test
-uv run pytest tests/ -v
-
-# Type check
-uv run mypy src/
+uv sync                       # install dev dependencies
+uv run ruff check --fix .     # lint
+uv run pytest tests/ -v       # test
+uv run mypy src/              # type-check
 ```
 
 ## License
 
-Private project — all rights reserved.
+Released under the **MIT License** — see [`LICENSE`](LICENSE).
+*(If you'd rather keep it proprietary, replace this section with “Source-available for review; not licensed for reuse.” But for a portfolio project, an open license is more inviting.)*
+
+## Author
+
+**Amir Shirali Pour** ([Su6iant](https://amirshirali.com)) — more projects & contact on my [GitHub profile](https://github.com/su6i).
