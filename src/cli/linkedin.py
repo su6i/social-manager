@@ -46,19 +46,17 @@ def post_cmd(
 
     title, post_text, pdf_path = parse_post_folder(folder)
 
-    if video is not None and not video.exists():
+    media_path = video if video is not None else pdf_path
+
+    if video and not video.exists():
         console.print(f"[red]❌  Video file not found: {video}[/]")
         raise typer.Exit(1)
 
-    media_path = video if video is not None else pdf_path
-    if media_path is None:
-        console.print("[red]❌  No carousel.pdf found and no --video specified[/]")
-        raise typer.Exit(1)
-
-    mode = "video" if video else "carousel"
+    mode = "video" if video else ("carousel" if media_path else "text-only")
     console.print(f"[bold]Mode  :[/] {mode}")
     console.print(f"[bold]Title :[/] {title}")
-    console.print(f"[bold]Media :[/] {media_path}")
+    if media_path:
+        console.print(f"[bold]Media :[/] {media_path}")
     console.print(f"[bold]Text  :[/]\n{post_text[:200]}…" if len(post_text) > 200 else f"[bold]Text  :[/]\n{post_text}")
 
     if dry_run:
@@ -73,7 +71,7 @@ def post_cmd(
             console.print("[red]❌  Not authenticated — run: social-manager linkedin auth[/]")
             raise typer.Exit(1)
 
-        content = Content(text=post_text, media_paths=[media_path])
+        content = Content(text=post_text, media_paths=[media_path] if media_path else [])
         await connector.post_content("", content)
 
     asyncio.run(_run())

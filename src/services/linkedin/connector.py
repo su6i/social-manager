@@ -88,25 +88,26 @@ class LinkedInConnector(BasePlatformService):
     # ── Protocol: post ────────────────────────────────────────────────────
 
     async def post_content(self, channel_id: str, content: Content) -> bool:
-        """Post a PDF carousel or MP4 video to LinkedIn.
+        """Post text, PDF carousel, or MP4 video to LinkedIn.
 
         Args:
             channel_id: Ignored — LinkedIn posts always go to the authenticated profile.
-            content: text = post body; media_paths[0] = .pdf carousel or .mp4 video.
+            content: text = post body; media_paths[0] = .pdf carousel or .mp4 video (optional).
         """
         if not self._token:
             raise RuntimeError("Not authenticated — run: social-manager linkedin auth")
-        if not content.media_paths:
-            raise ValueError("content.media_paths must contain at least one file")
 
-        media_path = content.media_paths[0]
         text = content.text or ""
 
-        if media_path.suffix.lower() == ".mp4":
-            post_id = await asyncio.to_thread(self._post_video, media_path, text)
+        if not content.media_paths:
+            post_id = await asyncio.to_thread(self._create_text_post, text)
         else:
-            title = _extract_title(media_path.parent / "post.txt", media_path.parent.name)
-            post_id = await asyncio.to_thread(self._post_document, media_path, text, title)
+            media_path = content.media_paths[0]
+            if media_path.suffix.lower() == ".mp4":
+                post_id = await asyncio.to_thread(self._post_video, media_path, text)
+            else:
+                title = _extract_title(media_path.parent / "post.txt", media_path.parent.name)
+                post_id = await asyncio.to_thread(self._post_document, media_path, text, title)
 
         logger.info("LinkedIn post published: %s", post_id)
         return bool(post_id)
@@ -119,6 +120,27 @@ class LinkedInConnector(BasePlatformService):
             "LinkedIn-Version": _API_VERSION,
             "X-Restli-Protocol-Version": "2.0.0",
         }
+
+    def _create_text_post(self, text: str) -> str:
+        resp = requests.post(
+            "https://api.linkedin.com/rest/posts",
+            headers={**self._headers(), "Content-Type": "application/json"},
+            json={
+                "author": self._owner_urn,
+                "commentary": text,
+                "visibility": "PUBLIC",
+                "distribution": {
+                    "feedDistribution": "MAIN_FEED",
+                    "targetEntities": [],
+                    "thirdPartyDistributionChannels": [],
+                },
+                "lifecycleState": "PUBLISHED",
+                "isReshareDisabledByAuthor": False,
+            },
+            timeout=15,
+        )
+        resp.raise_for_status()
+        return resp.headers.get("x-restli-id", "unknown")
 
     def _post_document(self, pdf_path: Path, text: str, title: str) -> str:
         doc_urn = self._upload_document(pdf_path)
