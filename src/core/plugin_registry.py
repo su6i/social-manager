@@ -40,10 +40,12 @@ def discover_builtin_platforms() -> None:
     when imported.
     """
     from src.services.bale.connector import BaleConnector
+    from src.services.linkedin.connector import LinkedInConnector
     from src.services.telegram.connector import TelegramConnector
 
     register_platform("telegram", TelegramConnector)  # type: ignore[arg-type]
     register_platform("bale", BaleConnector)  # type: ignore[arg-type]
+    register_platform("linkedin", LinkedInConnector)  # type: ignore[arg-type]
     logger.info("Discovered %d built-in platforms", len(_registry))
 
 
@@ -71,6 +73,8 @@ async def create_connector(name: str, config: AppConfig) -> PlatformConnector:
         connector = connector_cls(config=config.telegram, storage=config.storage)  # type: ignore[call-arg]
     elif name == "bale":
         connector = connector_cls(config=config.bale, storage=config.storage)  # type: ignore[call-arg]
+    elif name == "linkedin":
+        connector = connector_cls(config=config.linkedin, storage=config.storage)  # type: ignore[call-arg]
     else:
         connector = connector_cls()  # type: ignore[call-arg]
 

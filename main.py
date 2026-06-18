@@ -63,11 +63,13 @@ app = typer.Typer(
 
 # Register sub-apps
 from src.cli.download import download_app  # noqa: E402
+from src.cli.linkedin import linkedin_app  # noqa: E402
 from src.cli.listen import listen_app  # noqa: E402
 from src.cli.status import status_app  # noqa: E402
 
 app.add_typer(download_app, name="download")
 app.add_typer(listen_app, name="listen")
+app.add_typer(linkedin_app, name="linkedin")
 app.add_typer(status_app, name="status")
 
 

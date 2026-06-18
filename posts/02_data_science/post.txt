@@ -1,0 +1,38 @@
+📄 TITRE DU DOCUMENT : Les métiers Data en France — Offres vs Candidats · Mai 2026
+-------------------------------------------------------
+📋 استراتژی: PDF رو به عنوان Document Post آپلود کن، بعد متن زیر رو کپی کن
+-------------------------------------------------------
+
+
+
+
+🔍 "Data" n'est pas un marché monolithique — les chiffres France Travail le confirment.
+
+Actif dans l'automatisation IA, les LLM et les systèmes multi-agents, j'analyse le marché IT français métier par métier. Cette semaine : les filières data, décortiquées.
+
+📊 8 métiers "data" — national, France Travail MétierScope, Mai 2026 :
+
+🟢 Data Engineer (M1811) : 9 790 offres · 2 720 demandeurs · ratio 0,3 · CDI 43%
+🟡 Data Scientist (M1405) : 3 830 offres · 4 300 demandeurs · ratio 1,1 · CDI 31%
+🔴 Data Analyst (M1419) : 3 170 offres · 5 770 demandeurs · ratio 1,8 · CDI 27%
+⚪ Ingénieur IA (M1889) : 660 offres · ratio 0,6 · CDI 43%
+
+Le ratio = demandeurs d'emploi / offres. En dessous de 1, le marché est en tension favorable aux candidats. Au-dessus de 1, la concurrence s'intensifie.
+
+📍 Ce que ça veut dire concrètement :
+
+Data Engineer est la 3e filière IT en volume national — devant l'Expert Cybersécurité, devant le Consultant MOA. Le marché embauche, les candidats sont rares (0,3 candidat par poste).
+
+Data Scientist est modéré. 3 830 postes, mais 4 300 personnes les cherchent. Légère pression côté candidats, CDI à seulement 31%.
+
+Data Analyst est le titre le plus saturé des trois : 1,8 candidat par poste, CDI à 27%, salaire max P80 à 4 051 €. Le titre est partout sur les CV — les postes, nettement moins.
+
+Ingénieur IA : malgré l'omniprésence du sujet dans les médias et les formations, 660 offres au niveau national. Un marché encore émergent, pas structuré.
+
+La conclusion n'est pas que "la Data c'est mort" — c'est que sous un même mot se cachent des marchés très différents. Et que l'ingénierie de la donnée recrute bien plus que la science de la donnée.
+
+Le document complet est en pièce jointe.
+
+Source : France Travail / MétierScope — Mai 2026
+
+#emploiIT #DataEngineering #DataScience #MLOps #développeur

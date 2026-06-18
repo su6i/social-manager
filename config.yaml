@@ -18,6 +18,10 @@ platforms:
     enabled: true
     download_concurrency: 2
     rate_limit_delay: 0.5
+  linkedin:
+    enabled: true
+    api_version: "202604"
+    redirect_uri: "http://localhost:8765/callback"
 
 logging:
   level: "INFO"

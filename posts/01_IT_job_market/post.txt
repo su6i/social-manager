@@ -1,0 +1,28 @@
+📄 TITRE DU DOCUMENT : Marché IT France — Top 5 métiers dans 15 grandes villes · Mai 2026
+-------------------------------------------------------
+
+🗺️ Où chercher un poste IT en France ? J'ai analysé les données de France Travail pour vous.
+
+Actif dans l'automatisation IA, les LLM et les systèmes multi-agents, j'ai voulu avoir une image claire des opportunités IT disponibles ville par ville — les données m'ont réservé quelques surprises.
+
+Que vous soyez dev, DevOps, sysadmin ou consultant — voici les 5 métiers les plus demandés dans 15 grandes villes françaises, avec fourchettes salariales et taux de CDI.
+
+📊 Top 5 national :
+
+1. 💻 Développement informatique → 52 510 offres | 1 896 – 3 750 €/mois | 34% CDI
+2. 🖥️ Production & exploitation SI → 18 160 offres | 1 817 – 2 910 €/mois
+3. 🛠️ Expertise & support SI → 17 770 offres | jusqu'à 4 167 €/mois | 68% CDI
+4. ⚙️ Ingénieur(e) DevOps → 17 270 offres | 2 393 – 4 167 €/mois | 57% CDI
+5. 📋 Conseil & MOA SI → 17 030 offres | 2 154 – 4 167 €/mois | 44% CDI
+
+💡 3 insights qui m'ont surpris :
+
+🔹 Paris vs Reims : même métier dev, mais 2 008–4 583 €/mois à Paris contre 1 870–3 468 € à Reims — l'écart se creuse surtout en haut de grille
+🔹 Lille & Nantes : Expertise SI à 100% de CDI — une stabilité rarissime en tech
+🔹 DevOps hors Paris : 57 à 75% de CDI dans les grandes métropoles — le marché régional tient la route
+
+📎 Le document complet (15 villes + statistiques nationales) est en pièce jointe.
+
+Source : France Travail / MétierScope — Mai 2026
+
+#emploiIT #DevOps #MLOps #développeur #recrutementIT

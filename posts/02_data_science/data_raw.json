@@ -1,0 +1,522 @@
+{
+  "National": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 52510,
+      "demandeurs": 11930,
+      "salary": "1,896 – 3,750 €",
+      "cdi": "34%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 18160,
+      "demandeurs": 8330,
+      "salary": "1,817 – 2,910 €",
+      "cdi": "27%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 17770,
+      "demandeurs": 2050,
+      "salary": "1,820 – 4,167 €",
+      "cdi": "68%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 17270,
+      "demandeurs": 3560,
+      "salary": "2,393 – 4,167 €",
+      "cdi": "57%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 17030,
+      "demandeurs": 4270,
+      "salary": "2,154 – 4,167 €",
+      "cdi": "44%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 14640,
+      "demandeurs": 4230,
+      "salary": "2,000 – 3,750 €",
+      "cdi": "36%"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 1750,
+      "demandeurs": 230,
+      "salary": "2,406 – 3,750 €",
+      "cdi": "95%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 1050,
+      "demandeurs": 100,
+      "salary": "1,974 – 4,412 €",
+      "cdi": "33%"
+    }
+  ],
+  "Paris (75)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 8190,
+      "demandeurs": 510,
+      "salary": "2,008 – 4,583 €",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 4630,
+      "demandeurs": 170,
+      "salary": "2,456 – 4,167 €",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 3460,
+      "demandeurs": 500,
+      "salary": "2,333 – 4,417 €",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 1900,
+      "demandeurs": 230,
+      "salary": "1,817 – 3,462 €",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 1800,
+      "demandeurs": 200,
+      "salary": "2,487 – 4,583 €",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 1660,
+      "demandeurs": 140,
+      "salary": "2,198 – 3,750 €",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 140,
+      "demandeurs": 10,
+      "salary": "N/A",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 120,
+      "demandeurs": 20,
+      "salary": "3,000 – 3,750 €",
+      "cdi": "N/A"
+    }
+  ],
+  "Lyon (69)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 4810,
+      "demandeurs": 470,
+      "salary": "2,083 – 3,365 €",
+      "cdi": "36%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 1670,
+      "demandeurs": 210,
+      "salary": "2,180 – 3,500 €",
+      "cdi": "37%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 1520,
+      "demandeurs": 180,
+      "salary": "2,500 – 4,113 €",
+      "cdi": "68%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 1200,
+      "demandeurs": 80,
+      "salary": "2,167 – 4,167 €",
+      "cdi": "91%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 1130,
+      "demandeurs": 230,
+      "salary": "1,820 – 2,917 €",
+      "cdi": "33%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 940,
+      "demandeurs": 200,
+      "salary": "2,037 – 3,333 €",
+      "cdi": "70%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 60,
+      "demandeurs": 12520,
+      "salary": "N/A",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 50,
+      "demandeurs": 10,
+      "salary": "N/A",
+      "cdi": "100%"
+    }
+  ],
+  "Marseille (13)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 2040,
+      "demandeurs": 390,
+      "salary": "2,300 – 3,750 €",
+      "cdi": "19%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 850,
+      "demandeurs": 110,
+      "salary": "2,622 – 4,167 €",
+      "cdi": "75%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 780,
+      "demandeurs": 260,
+      "salary": "1,820 – 2,500 €",
+      "cdi": "23%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 630,
+      "demandeurs": 120,
+      "salary": "2,138 – 3,750 €",
+      "cdi": "36%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 540,
+      "demandeurs": 50,
+      "salary": "N/A",
+      "cdi": "100%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 530,
+      "demandeurs": 90,
+      "salary": "2,300 – 3,750 €",
+      "cdi": "38%"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 80,
+      "demandeurs": 10,
+      "salary": "N/A",
+      "cdi": "100%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 20,
+      "demandeurs": 14830,
+      "salary": "N/A",
+      "cdi": "N/A"
+    }
+  ],
+  "Toulouse (31)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 2300,
+      "demandeurs": 450,
+      "salary": "2,000 – 3,750 €",
+      "cdi": "41%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 1020,
+      "demandeurs": 180,
+      "salary": "2,494 – 3,865 €",
+      "cdi": "48%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 850,
+      "demandeurs": 170,
+      "salary": "2,094 – 3,462 €",
+      "cdi": "30%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 690,
+      "demandeurs": 60,
+      "salary": "N/A",
+      "cdi": "33%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 680,
+      "demandeurs": 110,
+      "salary": "1,938 – 3,750 €",
+      "cdi": "46%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 610,
+      "demandeurs": 250,
+      "salary": "1,815 – 2,750 €",
+      "cdi": "48%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 30,
+      "demandeurs": 12250,
+      "salary": "N/A",
+      "cdi": "N/A"
+    }
+  ],
+  "Nantes (44)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 2780,
+      "demandeurs": 340,
+      "salary": "1,944 – 3,167 €",
+      "cdi": "66%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 910,
+      "demandeurs": 110,
+      "salary": "N/A",
+      "cdi": "58%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 840,
+      "demandeurs": 100,
+      "salary": "2,333 – 3,692 €",
+      "cdi": "79%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 680,
+      "demandeurs": 120,
+      "salary": "1,972 – 3,750 €",
+      "cdi": "58%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 630,
+      "demandeurs": 120,
+      "salary": "1,802 – 2,500 €",
+      "cdi": "32%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 570,
+      "demandeurs": 60,
+      "salary": "N/A",
+      "cdi": "50%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 100,
+      "demandeurs": 9500,
+      "salary": "N/A",
+      "cdi": "N/A"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 30,
+      "demandeurs": 570,
+      "salary": "N/A",
+      "cdi": "100%"
+    }
+  ],
+  "Bordeaux (33)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 1880,
+      "demandeurs": 290,
+      "salary": "1,820 – 4,167 €",
+      "cdi": "42%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 590,
+      "demandeurs": 90,
+      "salary": "2,400 – 3,390 €",
+      "cdi": "19%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 510,
+      "demandeurs": 180,
+      "salary": "1,820 – 2,500 €",
+      "cdi": "63%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 480,
+      "demandeurs": 70,
+      "salary": "2,123 – 3,250 €",
+      "cdi": "67%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 390,
+      "demandeurs": 90,
+      "salary": "1,971 – 3,365 €",
+      "cdi": "38%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 350,
+      "demandeurs": 50,
+      "salary": "N/A",
+      "cdi": "50%"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 30,
+      "demandeurs": 10,
+      "salary": "N/A",
+      "cdi": "100%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 10,
+      "demandeurs": 11770,
+      "salary": "N/A",
+      "cdi": "N/A"
+    }
+  ],
+  "Lille (59)": [
+    {
+      "code": "M1805",
+      "name": "Développement informatique",
+      "offres": 2720,
+      "demandeurs": 630,
+      "salary": "1,900 – 3,750 €",
+      "cdi": "33%"
+    },
+    {
+      "code": "M1827",
+      "name": "Ingénieur DevOps",
+      "offres": 710,
+      "demandeurs": 130,
+      "salary": "N/A",
+      "cdi": "73%"
+    },
+    {
+      "code": "M1806",
+      "name": "Conseil & MOA SI",
+      "offres": 620,
+      "demandeurs": 120,
+      "salary": "1,820 – 4,487 €",
+      "cdi": "17%"
+    },
+    {
+      "code": "M1802",
+      "name": "Expertise & support SI",
+      "offres": 610,
+      "demandeurs": 70,
+      "salary": "N/A",
+      "cdi": "100%"
+    },
+    {
+      "code": "M1810",
+      "name": "Production & exploitation SI",
+      "offres": 570,
+      "demandeurs": 420,
+      "salary": "1,802 – 3,333 €",
+      "cdi": "34%"
+    },
+    {
+      "code": "M1801",
+      "name": "Administration SI",
+      "offres": 410,
+      "demandeurs": 170,
+      "salary": "1,909 – 6,500 €",
+      "cdi": "48%"
+    },
+    {
+      "code": "M1821",
+      "name": "Data Scientist / Analyst",
+      "offres": 100,
+      "demandeurs": 10,
+      "salary": "N/A",
+      "cdi": "0%"
+    },
+    {
+      "code": "M1826",
+      "name": "Expert Cyber-sécurité",
+      "offres": 60,
+      "demandeurs": 10,
+      "salary": "N/A",
+      "cdi": "100%"
+    }
+  ]
+}

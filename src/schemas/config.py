@@ -29,6 +29,16 @@ class BaleConfig(BaseSettings):
     rate_limit_delay: float = 0.5
 
 
+class LinkedInConfig(BaseSettings):
+    """LinkedIn platform configuration."""
+
+    enabled: bool = True
+    client_id: str = Field(default="", alias="LINKEDIN_CLIENT_ID")
+    client_secret: str = Field(default="", alias="LINKEDIN_CLIENT_SECRET")
+    redirect_uri: str = "http://localhost:8765/callback"
+    api_version: str = "202604"
+
+
 class StorageConfig(BaseSettings):
     """Storage paths configuration."""
 
@@ -87,6 +97,7 @@ class AppConfig(BaseSettings):
     storage: StorageConfig = Field(default_factory=StorageConfig)
     telegram: TelegramConfig = Field(default_factory=TelegramConfig)
     bale: BaleConfig = Field(default_factory=BaleConfig)
+    linkedin: LinkedInConfig = Field(default_factory=LinkedInConfig)
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
     download: DownloadConfig = Field(default_factory=DownloadConfig)
 
@@ -117,6 +128,8 @@ def load_config(config_path: Path | None = None) -> AppConfig:
                 yaml_data["telegram"] = TelegramConfig(**raw["platforms"]["telegram"])
             if "bale" in raw["platforms"]:
                 yaml_data["bale"] = BaleConfig(**raw["platforms"]["bale"])
+            if "linkedin" in raw["platforms"]:
+                yaml_data["linkedin"] = LinkedInConfig(**raw["platforms"]["linkedin"])
         if "logging" in raw:
             yaml_data["logging"] = LoggingConfig(**raw["logging"])
         if "download" in raw:

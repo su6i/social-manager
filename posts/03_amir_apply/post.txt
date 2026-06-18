@@ -1,0 +1,31 @@
+📄 TITRE DU DOCUMENT : amir apply — suivi de candidatures PhD & emploi, piloté par IA
+-------------------------------------------------------
+
+J'ai arrêté d'utiliser Excel pour suivre mes candidatures. J'ai construit mon propre outil.
+
+En cherchant simultanément une thèse et un poste en IA, je gérais 100+ candidatures dans trois pays. Chaque relance, chaque deadline, chaque statut — à la main. Au bout de deux semaines, j'ai décidé que ce problème méritait une solution d'ingénieur.
+
+Voici amir apply, un tracker de candidatures piloté par IA que j'ai construit pour moi-même :
+
+🔄 Sync automatique depuis Gmail — une seule commande suffit :
+→ amir apply sync
+
+🤖 Draft d'email personnalisé par IA (DeepSeek) — le système lit les papiers récents du superviseur, identifie le gap de recherche, et génère un email ciblé.
+
+🖥️ Triple interface : CLI, TUI terminal et Web UI (FastAPI) — selon le contexte.
+
+⚠️ Alertes deadline automatiques à chaque invocation — plus jamais une date oubliée.
+
+📊 En production depuis 6 semaines :
+→ 36 positions PhD trackées (France, Irlande, Suisse)
+→ 65 postes emploi trackées
+→ 9 candidatures envoyées, 3 réponses positives dont 2 UCD Dublin
+
+Ce n'est pas un side project pour le portfolio. C'est l'outil que j'utilise chaque jour pour gérer ma recherche.
+
+Le code est sur GitHub : github.com/su6i/amir-cli
+
+💼 Open to Work — poste ou thèse en IA, automatisation, systèmes multi-agents.
+📩 sushiant60@gmail.com
+
+#AIAutomation #OpenToWork #Python #LLM #JobSearch #BuildInPublic
