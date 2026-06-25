@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌐 Social Manager
+<img src="assets/project_logo_horizontal.jpg" width="560" alt="Social Manager">
 
 **One core, many platforms — a modular, plugin-based engine to download from and publish to multiple social networks.**
 
@@ -37,10 +37,10 @@ It's built to be **read as much as run**: fully typed (`mypy`), linted (`ruff`),
 
 ## Demo
 
-<!-- TODO: ajouter un GIF du CLI en action (barres de progression Rich) -->
-> _Add a short GIF/screenshot of the CLI here (download + Rich progress bar). It's the single most convincing element of a project README._
->
-> Record with [`asciinema`](https://asciinema.org/) or [`vhs`](https://github.com/charmbracelet/vhs), export to GIF, and drop it in `assets/`.
+![Social Manager CLI demo](assets/demo.gif)
+
+> **Regenerate** after any user-facing command change: `vhs assets/demo.tape`
+> _(keep the demo in sync with the CLI — the source `.tape` lives next to the GIF)._
 
 ## Features
 
