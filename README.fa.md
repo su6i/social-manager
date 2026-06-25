@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌐 Social Manager
+<img src="assets/project_logo_horizontal.jpg" width="560" alt="Social Manager">
 
 **یک هسته، چند پلتفرم — موتوری ماژولار و افزونه‌محور برای دانلود از و انتشار در چند شبکهٔ اجتماعی.**
 
