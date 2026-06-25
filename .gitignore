@@ -1,6 +1,10 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python,visualstudiocode,pycharm,jupyternotebooks,macos,linux,windows,venv,virtualenv
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,visualstudiocode,pycharm,jupyternotebooks,macos,linux,windows,venv,virtualenv
 
+# Personal (local decision-persistence — never commit)
+TODO.md
+SESSION.md
+
 ### JupyterNotebooks ###
 # gitignore template for Jupyter Notebooks
 # website: http://jupyter.org/
